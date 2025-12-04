@@ -1,0 +1,39 @@
+services:
+  api:
+    build: .
+    container_name: youapp-api
+    depends_on:
+      - mongo
+      - rabbitmq
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - MONGO_URI=mongodb://mongo:27017/youapp
+      - JWT_SECRET=super-secret-jwt-key
+      - JWT_EXPIRES_IN=3600s
+      - RABBITMQ_URL=amqp://rabbitmq:5672
+    ports:
+      - '3000:3000'
+
+  mongo:
+    image: mongo:8
+    container_name: youapp-mongo
+    restart: always
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo_data:/data/db
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: youapp-rabbitmq
+    restart: always
+    ports:
+      - '5672:5672'
+      - '15672:15672'
+
+volumes:
+  mongo_data:
+
+
+
